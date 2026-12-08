@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "case \"$SANTA_CLAUDE\" in 1|true|TRUE|True|on|yes) echo 'Santa Claude mode is on for this session (SANTA_CLAUDE is set): invoke the santa-claude skill now and follow it until the user asks to turn it off.' ;; esac; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

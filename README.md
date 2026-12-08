@@ -41,7 +41,32 @@ Ask for "Christmas mode", "holiday mode", "festive mode", or "Santa Claude", or 
 
 To turn it off, say something like "turn off Christmas mode", "bah humbug", or "that's enough eggnog".
 
-To have it on in every session, add this to `~/.claude/CLAUDE.md`:
+### Turn it on automatically
+
+The plugin includes a `SessionStart` hook that turns Santa Claude mode on at the start of every session (and after `/clear` or compaction) when the `SANTA_CLAUDE` environment variable is set to `1`, `true`, `on`, or `yes`. If the variable is unset, the hook does nothing and the skill stays opt-in.
+
+Set it in your Claude Code settings (`~/.claude/settings.json`) so it applies everywhere:
+
+```json
+{
+  "env": {
+    "SANTA_CLAUDE": "1"
+  }
+}
+```
+
+Or set it in your shell before starting Claude Code:
+
+```bash
+export SANTA_CLAUDE=1          # macOS/Linux (add to ~/.bashrc or ~/.zshrc to persist)
+```
+
+```powershell
+$env:SANTA_CLAUDE = "1"        # Windows PowerShell (current window only)
+setx SANTA_CLAUDE 1            # Windows, persistent for new terminals
+```
+
+The automatic hook requires installing as a plugin (Option 1). If you copied the skill manually, you can instead add this line to `~/.claude/CLAUDE.md`:
 
 ```markdown
 - Santa Claude mode is always on: at the start of every conversation, invoke the `santa-claude` skill.
