@@ -1,0 +1,14 @@
+{
+  "name": "santa-claude",
+  "owner": {
+    "name": "ngover05"
+  },
+  "plugins": [
+    {
+      "name": "santa-claude",
+      "source": "./",
+      "description": "Festive Christmas theming for Claude's chat replies.",
+      "version": "1.0.0"
+    }
+  ]
+}
