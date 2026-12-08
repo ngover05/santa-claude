@@ -2,10 +2,10 @@
 
 A [Claude Code](https://claude.com/claude-code) skill that adds Christmas theming to Claude's conversational replies:
 
-- Bugs go on the **naughty list**.
-- Fixes and features go on the **nice list**.
+- Bugs go on the naughty list.
+- Fixes and features go on the nice list.
 - Mistakes are blamed on too much eggnog ("What a cotton-headed ninnymuggins I am!").
-- Plus holiday puns and references to Christmas songs and movies.
+- Replies get holiday puns and references to Christmas songs and movies.
 
 The theming applies only to chat replies. Code, comments, commit messages, docs, and other files stay plain unless you explicitly ask otherwise. Technical details (paths, errors, test results) are always stated clearly.
 
@@ -27,7 +27,7 @@ Copy `skills/santa-claude/` into your personal skills folder:
 - macOS/Linux: `~/.claude/skills/santa-claude/`
 - Windows: `%USERPROFILE%\.claude\skills\santa-claude\`
 
-Or into a project's `.claude/skills/santa-claude/` to enable it just for that project.
+To enable it for one project only, copy it into that project's `.claude/skills/santa-claude/` instead.
 
 ```bash
 git clone https://github.com/ngover05/santa-claude.git
@@ -66,7 +66,7 @@ $env:SANTA_CLAUDE = "1"        # Windows PowerShell (current window only)
 setx SANTA_CLAUDE 1            # Windows, persistent for new terminals
 ```
 
-The automatic hook requires installing as a plugin (Option 1). If you copied the skill manually, you can instead add this line to `~/.claude/CLAUDE.md`:
+The hook only ships with the plugin (Option 1). If you copied the skill manually, add this line to `~/.claude/CLAUDE.md` instead:
 
 ```markdown
 - Santa Claude mode is always on: at the start of every conversation, invoke the `santa-claude` skill.
